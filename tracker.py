@@ -43,3 +43,13 @@ def list_applications(db_path = DB_PATH):
             "SELECT * FROM applications ORDER BY date_applied DESC, id DESC"
         ).fetchall()
     return [dict(row) for row in rows]
+
+
+
+def update_status(app_id, status, db_path=DB_PATH):
+    with get_connection(db_path) as conn:
+        cur = conn.execute(
+            "UPDATE applications SET status = ? WHERE id = ?",
+            (status, app_id)
+        )
+        return cur.rowcount > 0
