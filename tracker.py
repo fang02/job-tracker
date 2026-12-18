@@ -23,11 +23,11 @@ def get_connection(db_path=DB_PATH):
     return conn
 
 
-def add_application(company, role, url=None, date_applied=None, status="applied", notes=None):
+def add_application(company, role, url=None, date_applied=None, status="applied", notes=None, db_path = DB_PATH):
     """Insert a new application and return its id."""
     if date_applied is None:
         date_applied = date.today().isoformat()
-    with get_connection() as conn:
+    with get_connection(db_path) as conn:
         cur = conn.execute(
             "INSERT INTO applications (company, role, url, date_applied, status, notes) "
             "VALUES (?, ?, ?, ?, ?, ?)",
@@ -36,9 +36,9 @@ def add_application(company, role, url=None, date_applied=None, status="applied"
         return cur.lastrowid
 
 
-def list_applications():
+def list_applications(db_path = DB_PATH):
     """Return all applications, newest first."""
-    with get_connection() as conn:
+    with get_connection(db_path) as conn:
         rows = conn.execute(
             "SELECT * FROM applications ORDER BY date_applied DESC, id DESC"
         ).fetchall()
